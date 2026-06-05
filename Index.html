@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Koperasi Al Bayan Sejahtera</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --G:#166534;--Gm:#16a34a;--Gl:#bbf7d0;--Gbg:#f0fdf4;
+  --E:#ca8a04;--El:#fef9c3;--Ebg:#fffbeb;
+  --R:#dc2626;--Rl:#fee2e2;
+  --B:#2563eb;--Bl:#dbeafe;
+  --P:#7c3aed;--Pl:#ede9fe;
+  --abu:#64748b;--abl:#f1f5f9;
+  --white:#fff;--dark:#0f172a;--border:#e2e8f0;
+  --sh:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05);
+  --shl:0 10px 25px -5px rgba(0,0,0,.12);
+  --r:14px;--rsm:9px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#f1f5f9;color:var(--dark);min-height:100vh;padding-bottom:80px}
+
+/* ── LOGIN ── */
+#loginScreen{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,#052e16 0%,#14532d 45%,#166534 100%);
+  padding:24px;position:relative;overflow:hidden;
+}
+#loginScreen::before{
+  content:'';position:absolute;width:300px;height:300px;border-radius:50%;
+  background:rgba(255,255,255,.03);top:-80px;right:-80px;
+}
+#loginScreen::after{
+  content:'';position:absolute;width:200px;height:200px;border-radius:50%;
+  background:rgba(255,255,255,.04);bottom:-60px;left:-40px;
+}
+.login-logo{font-size:52px;margin-bottom:8px;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.login-title{font-family:'Playfair Display',serif;color:#fff;font-size:24px;text-align:center;margin-bottom:4px}
+.login-sub{color:rgba(255,255,255,.6);font-size:13px;text-align:center;margin-bottom:32px}
+.login-card{background:#fff;border-radius:20px;padding:28px 24px;width:100%;max-width:360px;box-shadow:var(--shl)}
+.login-card h2{font-size:16px;font-weight:700;margin-bottom:18px;color:var(--dark)}
+
+/* ── HEADER ── */
+.app-header{
+  background:linear-gradient(135deg,var(--G) 0%,#14532d 100%);
+  color:#fff;padding:14px 16px 16px;position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 12px rgba(22,101,52,.35);
+}
+.header-row{display:flex;justify-content:space-between;align-items:center}
+.header-left h1{font-family:'Playfair Display',serif;font-size:17px;font-weight:700}
+.header-left p{font-size:11px;opacity:.7;margin-top:2px}
+.user-chip{
+  display:flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);
+  border-radius:20px;padding:5px 10px 5px 7px;cursor:pointer;
+}
+.user-avatar{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.user-info{line-height:1.3}
+.user-name{font-size:12px;font-weight:700}
+.user-role{font-size:10px;opacity:.75}
+
+/* Role badge colors */
+.role-kepala_sekolah  .user-avatar{background:#fbbf24;color:#78350f}
+.role-ketua_koperasi  .user-avatar{background:#818cf8;color:#fff}
+.role-bendahara       .user-avatar{background:#34d399;color:#064e3b}
+.role-sekretaris      .user-avatar{background:#fb923c;color:#7c2d12}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;background:#fff;
+  border-top:1px solid var(--border);display:flex;z-index:200;
+  box-shadow:0 -4px 14px rgba(0,0,0,.07);
+}
+.nav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  padding:8px 4px 6px;cursor:pointer;transition:.2s;
+  border:none;background:none;font-family:inherit;position:relative;
+}
+.nav-icon{font-size:19px;margin-bottom:2px}
+.nav-label{font-size:9px;font-weight:600;color:var(--abu);text-transform:uppercase;letter-spacing:.3px}
+.nav-item.active .nav-label{color:var(--G)}
+.nav-item.active{border-top:3px solid var(--G)}
+.nav-badge{
+  position:absolute;top:5px;right:calc(50% - 14px);
+  background:var(--R);color:#fff;font-size:9px;font-weight:800;
+  min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  padding:0 3px;
+}
+
+/* ── PAGE ── */
+.page{display:none;padding:14px;animation:fadeIn .2s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── CARDS ── */
+.card{background:#fff;border-radius:var(--r);padding:16px;box-shadow:var(--sh);border:1px solid var(--border);margin-bottom:12px}
+.card-title{font-size:13px;font-weight:700;color:var(--G);margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.card-subtitle{font-size:11px;color:var(--abu);margin-top:-10px;margin-bottom:12px}
+
+/* ── SALDO ── */
+.saldo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.saldo-total{grid-column:1/-1}
+.saldo-card{background:#fff;border-radius:var(--r);padding:14px 14px 12px;box-shadow:var(--sh);border:1px solid var(--border);position:relative;overflow:hidden}
+.saldo-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.sc-cash::before{background:var(--Gm)}
+.sc-rek::before{background:var(--B)}
+.sc-tot::before{background:linear-gradient(90deg,var(--G),var(--B))}
+.saldo-lbl{font-size:10px;font-weight:700;color:var(--abu);text-transform:uppercase;letter-spacing:.5px}
+.saldo-val{font-size:17px;font-weight:800;margin-top:4px;color:var(--dark)}
+.sc-tot .saldo-val{font-size:21px;color:var(--G)}
+.saldo-ico{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:28px;opacity:.1}
+
+/* ── FORM ── */
+.fg{margin-bottom:12px}
+label{font-size:12px;font-weight:600;color:#475569;display:block;margin-bottom:5px}
+input,select,textarea{
+  width:100%;padding:11px 13px;border:1.5px solid var(--border);
+  border-radius:var(--rsm);font-family:inherit;font-size:14px;
+  color:var(--dark);background:#fff;transition:.2s;-webkit-appearance:none;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--Gm);box-shadow:0 0 0 3px rgba(22,163,74,.12)}
+textarea{resize:vertical;min-height:68px}
+.fg-row{display:flex;gap:8px}
+.fg-row .fg{flex:1;margin-bottom:0}
+
+/* ── BUTTONS ── */
+.btn{
+  width:100%;padding:13px;border:none;border-radius:var(--rsm);
+  font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;
+  transition:.15s;display:flex;align-items:center;justify-content:center;gap:7px;
+}
+.btn:active{transform:scale(.97)}
+.btn-green{background:var(--G);color:#fff}
+.btn-green:hover{background:#14532d}
+.btn-red{background:var(--R);color:#fff}
+.btn-blue{background:var(--B);color:#fff}
+.btn-amber{background:var(--E);color:#fff}
+.btn-purple{background:var(--P);color:#fff}
+.btn-outline{background:transparent;border:2px solid var(--G);color:var(--G)}
+.btn-ghost{background:var(--abl);color:var(--dark);border:1px solid var(--border)}
+.btn-sm{padding:7px 13px;font-size:12px;width:auto;border-radius:7px}
+.btn-xs{padding:5px 10px;font-size:11px;width:auto;border-radius:6px}
+.mt8{margin-top:8px}.mt12{margin-top:12px}
+
+/* ── TOGGLE PILLS ── */
+.pills{display:flex;gap:6px;margin-bottom:12px}
+.pill{flex:1;padding:10px 6px;border:2px solid var(--border);border-radius:8px;background:#fff;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:.2s;text-align:center}
+.pill.p-masuk{border-color:var(--Gm);background:var(--Gbg);color:var(--G)}
+.pill.p-keluar{border-color:var(--R);background:var(--Rl);color:var(--R)}
+.pill.p-utang{border-color:var(--E);background:var(--El);color:var(--E)}
+.pill.p-piutang{border-color:var(--B);background:var(--Bl);color:var(--B)}
+
+/* ── TRX LIST ── */
+.trx-list{display:flex;flex-direction:column;gap:8px}
+.trx-item{background:#fff;border-radius:var(--rsm);padding:12px;border:1px solid var(--border);display:flex;align-items:flex-start;gap:10px}
+.trx-dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;margin-top:1px}
+.td-masuk{background:var(--Gbg)}
+.td-keluar{background:var(--Rl)}
+.trx-body{flex:1;min-width:0}
+.trx-nama{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trx-sub{font-size:11px;color:var(--abu);margin-top:2px}
+.trx-by{font-size:10px;color:var(--abu);margin-top:2px;font-style:italic}
+.trx-right{text-align:right;flex-shrink:0}
+.trx-amt{font-size:13px;font-weight:800}
+.amt-masuk{color:var(--Gm)}.amt-keluar{color:var(--R)}
+.trx-actions{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+
+/* ── BADGE ── */
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700}
+.bg-success{background:var(--Gl);color:var(--G)}
+.bg-warning{background:var(--El);color:var(--E)}
+.bg-info{background:var(--Bl);color:var(--B)}
+.bg-danger{background:var(--Rl);color:var(--R)}
+.bg-purple{background:var(--Pl);color:var(--P)}
+
+/* ── KONFIRM BTN ── */
+.konfirm-btn{background:var(--El);border:1px solid var(--E);color:var(--E);padding:4px 10px;border-radius:6px;font-size:10px;font-weight:700;font-family:inherit;cursor:pointer}
+
+/* ── INNER TABS ── */
+.itabs{display:flex;border-bottom:2px solid var(--border);margin-bottom:14px;gap:2px}
+.itab{padding:8px 12px;border:none;background:none;font-family:inherit;font-size:12px;font-weight:600;color:var(--abu);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px}
+.itab.active{color:var(--G);border-bottom-color:var(--G)}
+
+/* ── UP ITEM ── */
+.up-item{background:#fff;border-radius:var(--rsm);padding:13px;border:1px solid var(--border);margin-bottom:8px}
+.up-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.up-nama{font-size:13px;font-weight:700}
+.up-amt{font-size:14px;font-weight:800}
+.up-sub{font-size:11px;color:var(--abu);margin-top:5px}
+
+/* ── LAPORAN ── */
+.lap-wrap{background:#fff;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:12px}
+.lap-head{background:var(--G);color:#fff;padding:18px;text-align:center}
+.lap-head h2{font-family:'Playfair Display',serif;font-size:17px}
+.lap-head p{font-size:11px;opacity:.8;margin-top:3px}
+.lap-kop{font-size:10px;opacity:.65;margin-top:2px}
+.lap-body{padding:16px}
+.lap-sec{margin-bottom:16px}
+.lap-sec-t{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--abu);margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--border)}
+.lap-row{display:flex;justify-content:space-between;padding:4px 0;font-size:13px}
+.lap-row.total{font-weight:700;font-size:14px;border-top:2px solid var(--dark);margin-top:4px;padding-top:7px}
+.lap-row.surplus{font-weight:700;color:var(--G)}.lap-row.defisit{font-weight:700;color:var(--R)}
+.lap-trx{font-size:11px;padding:3px 0;border-bottom:1px dotted var(--border);display:flex;justify-content:space-between;gap:8px}
+.lap-trx:last-child{border:none}
+.lap-trx span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lap-trx span:last-child{flex-shrink:0;font-weight:600}
+.ttd-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:22px}
+.ttd-box{text-align:center}
+.ttd-role{font-size:9px;font-weight:700;color:var(--abu);margin-bottom:3px}
+.ttd-line{height:46px;border-bottom:1px solid var(--dark);margin:0 6px}
+.ttd-nama{font-size:10px;font-weight:600;margin-top:5px}
+.lap-by{font-size:10px;color:var(--abu);text-align:right;margin-bottom:12px;font-style:italic}
+
+/* ── QUICK DATE ── */
+.qdates{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.qd{padding:6px 11px;border:1.5px solid var(--border);border-radius:20px;font-size:11px;font-weight:600;background:#fff;font-family:inherit;cursor:pointer;transition:.2s}
+.qd.sel,.qd:active{border-color:var(--G);background:var(--Gbg);color:var(--G)}
+.date-row{display:flex;gap:8px}
+.date-row .fg{flex:1;margin-bottom:0}
+
+/* ── USER MANAGEMENT ── */
+.user-card{background:#fff;border-radius:var(--rsm);padding:13px;border:1px solid var(--border);margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.uc-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex-shrink:0}
+.uc-info{flex:1;min-width:0}
+.uc-nama{font-size:13px;font-weight:700}
+.uc-role{font-size:11px;color:var(--abu);margin-top:2px}
+.uc-login{font-size:10px;color:var(--abu);margin-top:2px;font-style:italic}
+
+/* ── LOG ── */
+.log-item{font-size:11px;padding:8px;background:var(--abl);border-radius:7px;margin-bottom:6px;line-height:1.5}
+.log-time{color:var(--abu);font-size:10px}
+.log-action{font-weight:700;color:var(--G)}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;align-items:flex-end;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal-box{background:#fff;border-radius:20px 20px 0 0;width:100%;max-height:88vh;overflow-y:auto;padding:20px 16px 28px;animation:slideUp .3s ease}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{width:36px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 16px}
+.modal-title{font-size:16px;font-weight:700;margin-bottom:14px}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--dark);color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;font-weight:600;z-index:999;opacity:0;transition:.3s;white-space:nowrap;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.ok{background:var(--G)}.toast.err{background:var(--R)}.toast.info{background:var(--B)}
+
+/* ── EMPTY / LOADER ── */
+.empty{text-align:center;padding:30px 16px;color:var(--abu)}
+.empty-icon{font-size:38px;margin-bottom:8px}
+.empty p{font-size:13px}
+.loader{text-align:center;padding:20px;color:var(--abu);font-size:13px}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid var(--border);border-top-color:var(--G);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── MISC ── */
+.hr{border:none;border-top:1px solid var(--border);margin:12px 0}
+.flexi{display:flex;gap:8px}
+.flexi .btn{flex:1}
+.sec-gap{height:6px}
+.readonly-info{font-size:11px;color:var(--abu);background:var(--abl);padding:8px 12px;border-radius:7px;margin-top:-6px;margin-bottom:10px}
+
+/* ── ROLE TAG COLORS ── */
+.rt-kepala_sekolah{background:#fef3c7;color:#92400e}
+.rt-ketua_koperasi{background:var(--Pl);color:#5b21b6}
+.rt-bendahara{background:var(--Gbg);color:var(--G)}
+.rt-sekretaris{background:#ffedd5;color:#9a3412}
+
+@media print{
+  .bottom-nav,.app-header,.no-print{display:none!important}
+  body{padding:0;background:#fff}
+  .page{display:block!important}
+  .lap-wrap{border:none}
+}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ LOGIN SCREEN ═══════════ -->
+<div id="loginScreen">
+  <div class="login-logo">🕌</div>
+  <div class="login-title">Koperasi Al Bayan Sejahtera</div>
+  <div class="login-sub">SD Qur'an Al Bayan · Subang</div>
+  <div class="login-card">
+    <h2>🔐 Masuk ke Sistem</h2>
+    <div class="fg">
+      <label>Username</label>
+      <select id="loginUsername">
+        <option value="">-- Pilih Pengguna --</option>
+        <option value="kepsek">Kepala Sekolah</option>
+        <option value="ketua">Ketua Koperasi</option>
+        <option value="bendahara">Bendahara</option>
+        <option value="sekretaris">Sekretaris</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="Masukkan password" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div class="fg" id="apiUrlGroup">
+      <label>URL Apps Script</label>
+      <input type="url" id="loginApiUrl" placeholder="https://script.google.com/macros/s/...">
+      <div style="font-size:11px;color:#6b7280;margin-top:4px">Isi sekali, tersimpan otomatis</div>
+    </div>
+    <button class="btn btn-green" onclick="doLogin()" id="loginBtn">🔑 Masuk</button>
+    <div id="loginErr" style="display:none;margin-top:10px;font-size:12px;color:#dc2626;text-align:center;background:#fee2e2;padding:8px;border-radius:8px"></div>
+  </div>
+  <div style="color:rgba(255,255,255,.4);font-size:10px;margin-top:20px;text-align:center">
+    Default password: kepsek123 / ketua123 / bendahara123 / sekret123
+  </div>
+</div>
+
+<!-- ═══════════ APP HEADER ═══════════ -->
+<div id="appHeader" class="app-header" style="display:none">
+  <div class="header-row">
+    <div class="header-left">
+      <h1>🕌 Koperasi Al Bayan</h1>
+      <p id="hdrSub">SD Qur'an Al Bayan</p>
+    </div>
+    <div id="userChip" class="user-chip" onclick="showModal('modalUserMenu')">
+      <div class="user-avatar" id="uAvatar">?</div>
+      <div class="user-info">
+        <div class="user-name" id="uName">—</div>
+        <div class="user-role" id="uRoleLabel">—</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PAGES ═══════════ -->
+
+<!-- DASHBOARD -->
+<div id="pageDashboard" class="page">
+  <div class="saldo-grid" style="margin-top:2px">
+    <div class="saldo-card sc-cash">
+      <span class="saldo-ico">💵</span>
+      <div class="saldo-lbl">Saldo Cash</div>
+      <div class="saldo-val" id="sSaldo_cash">Rp —</div>
+    </div>
+    <div class="saldo-card sc-rek">
+      <span class="saldo-ico">🏦</span>
+      <div class="saldo-lbl">Saldo Rekening</div>
+      <div class="saldo-val" id="sSaldo_rekening">Rp —</div>
+    </div>
+    <div class="saldo-card sc-tot saldo-total">
+      <span class="saldo-ico">💰</span>
+      <div class="saldo-lbl">Total Saldo</div>
+      <div class="saldo-val" id="sSaldo_total">Rp —</div>
+    </div>
+  </div>
+
+  <!-- Update saldo -->
+  <div class="card">
+    <div class="card-title">🔄 Update Saldo Manual</div>
+    <div class="fg-row">
+      <div class="fg"><label>Cash (Rp)</label><input type="number" id="inSCash" placeholder="0"></div>
+      <div class="fg"><label>Rekening (Rp)</label><input type="number" id="inSRek" placeholder="0"></div>
+    </div>
+    <button class="btn btn-outline mt8" onclick="doUpdateSaldo()">💾 Simpan Saldo</button>
+  </div>
+
+  <!-- Ringkasan -->
+  <div class="card">
+    <div class="card-title">📊 Ringkasan Periode (21–20)</div>
+    <div class="lap-row"><span>Pemasukan</span><span id="dMasuk" style="color:var(--Gm);font-weight:700">Rp —</span></div>
+    <div class="lap-row"><span>Pengeluaran</span><span id="dKeluar" style="color:var(--R);font-weight:700">Rp —</span></div>
+    <div class="hr"></div>
+    <div class="lap-row"><span>Selisih</span><span id="dSelisih" style="font-weight:700">Rp —</span></div>
+    <div class="hr"></div>
+    <div class="lap-row"><span>🔴 Utang Aktif</span><span id="dUtang" style="color:var(--R);font-weight:700">Rp —</span></div>
+    <div class="lap-row"><span>🔵 Piutang Aktif</span><span id="dPiutang" style="color:var(--B);font-weight:700">Rp —</span></div>
+  </div>
+
+  <!-- Pending konfirmasi -->
+  <div class="card" id="cardPending" style="display:none">
+    <div class="card-title">⚠️ Menunggu Konfirmasi Cash</div>
+    <div id="listPending"></div>
+  </div>
+
+  <!-- Shortcut laporan (semua user) -->
+  <div class="card">
+    <div class="card-title">📋 Buat Laporan Cepat</div>
+    <div class="card-subtitle">Laporan otomatis periode 21–20 bulan ini</div>
+    <button class="btn btn-purple" onclick="quickLaporan()">📊 Generate Laporan → Kepala Sekolah</button>
+  </div>
+</div>
+
+<!-- TRANSAKSI -->
+<div id="pageTransaksi" class="page">
+  <div class="card">
+    <div class="card-title">➕ Tambah Transaksi</div>
+    <div class="pills">
+      <button class="pill p-masuk" id="pMasuk" onclick="setJenis('masuk')">⬆️ Masuk</button>
+      <button class="pill" id="pKeluar" onclick="setJenis('keluar')">⬇️ Keluar</button>
+    </div>
+    <div class="fg"><label>Tanggal</label><input type="date" id="tTgl"></div>
+    <div class="fg">
+      <label>Kategori</label>
+      <select id="tKat">
+        <option value="">-- Pilih --</option>
+        <option>Iuran Anggota</option><option>Tabungan Siswa</option>
+        <option>Penjualan / Usaha</option><option>Dana dari Sekolah</option>
+        <option>Gaji / Honor</option><option>Operasional</option>
+        <option>Pembelian Barang</option><option>Cash Out / Tarik Tunai</option>
+        <option>Lainnya</option>
+      </select>
+    </div>
+    <div class="fg"><label>Nama / Keterangan</label><input type="text" id="tNama" placeholder="Nama pembayar atau keterangan"></div>
+    <div class="fg"><label>Nominal (Rp)</label><input type="number" id="tNominal" placeholder="0"></div>
+    <div class="fg">
+      <label>Metode</label>
+      <select id="tMetode">
+        <option value="transfer">Transfer Rekening</option>
+        <option value="cash">Cash / Tunai</option>
+      </select>
+    </div>
+    <div class="fg"><label>Catatan</label><textarea id="tCatatan" placeholder="Opsional..."></textarea></div>
+    <button class="btn btn-green" onclick="doAddTransaksi()">✅ Simpan Transaksi</button>
+  </div>
+
+  <!-- Cash Out -->
+  <div class="card">
+    <div class="card-title">💸 Cash Out — Tarik Tunai Guru</div>
+    <div class="readonly-info">ℹ️ Guru sudah transfer ke rekening koperasi terlebih dahulu, kemudian ambil tunai dari kas.</div>
+    <div class="fg"><label>Nama Guru</label><input type="text" id="coGuru" placeholder="Nama guru"></div>
+    <div class="fg"><label>Tanggal</label><input type="date" id="coTgl"></div>
+    <div class="fg"><label>Nominal (Rp)</label><input type="number" id="coNominal" placeholder="0"></div>
+    <div class="fg"><label>Catatan</label><input type="text" id="coCat" placeholder="Keperluan..."></div>
+    <button class="btn btn-amber" onclick="doCashOut()">💵 Proses Cash Out</button>
+  </div>
+
+  <!-- List transaksi -->
+  <div class="card">
+    <div class="card-title">📋 Riwayat Transaksi</div>
+    <div class="date-row" style="margin-bottom:10px">
+      <div class="fg"><label>Dari</label><input type="date" id="fDari"></div>
+      <div class="fg"><label>Sampai</label><input type="date" id="fSampai"></div>
+    </div>
+    <button class="btn btn-ghost btn-sm mt8" style="width:100%;margin-bottom:12px" onclick="loadTransaksi()">🔍 Filter</button>
+    <div id="listTrx" class="trx-list"><div class="loader"><span class="spin"></span> Memuat...</div></div>
+  </div>
+</div>
+
+<!-- UTANG PIUTANG -->
+<div id="pageUP" class="page">
+  <div class="card">
+    <div class="card-title">📝 Catat Utang / Piutang</div>
+    <div class="pills">
+      <button class="pill p-utang" id="pUtang" onclick="setTipeUP('utang')">🔴 Utang</button>
+      <button class="pill" id="pPiutang" onclick="setTipeUP('piutang')">🔵 Piutang</button>
+    </div>
+    <div class="fg"><label>Tanggal</label><input type="date" id="upTgl"></div>
+    <div class="fg"><label>Nama Pihak</label><input type="text" id="upNama" placeholder="Nama orang / instansi"></div>
+    <div class="fg"><label>Nominal (Rp)</label><input type="number" id="upNominal" placeholder="0"></div>
+    <div class="fg"><label>Jatuh Tempo</label><input type="date" id="upJtTempo"></div>
+    <div class="fg"><label>Keterangan</label><textarea id="upKet" placeholder="Keperluan..."></textarea></div>
+    <button class="btn btn-green" onclick="doAddUP()">✅ Simpan</button>
+  </div>
+  <div class="card">
+    <div class="card-title">📂 Daftar Utang & Piutang</div>
+    <div class="itabs">
+      <button class="itab active" onclick="filterUP('semua',this)">Semua</button>
+      <button class="itab" onclick="filterUP('utang',this)">Utang</button>
+      <button class="itab" onclick="filterUP('piutang',this)">Piutang</button>
+      <button class="itab" onclick="filterUP('lunas',this)">Lunas</button>
+    </div>
+    <div id="listUP"><div class="loader"><span class="spin"></span> Memuat...</div></div>
+  </div>
+</div>
+
+<!-- LAPORAN -->
+<div id="pageLaporan" class="page">
+  <div class="card no-print">
+    <div class="card-title">📅 Generate Laporan</div>
+    <div class="qdates">
+      <button class="qd sel" onclick="setPeriode('bulan',this)">Bulan (21–20)</button>
+      <button class="qd" onclick="setPeriode('minggu',this)">Minggu Ini</button>
+      <button class="qd" onclick="setPeriode('custom',this)">Custom</button>
+    </div>
+    <div id="customRange" style="display:none">
+      <div class="date-row">
+        <div class="fg"><label>Dari</label><input type="date" id="lDari"></div>
+        <div class="fg"><label>Sampai</label><input type="date" id="lSampai"></div>
+      </div>
+    </div>
+    <button class="btn btn-purple mt8" onclick="doGenLaporan()">📊 Generate Laporan untuk Kepala Sekolah</button>
+  </div>
+
+  <div id="lapOut" style="display:none">
+    <div class="lap-wrap" id="lapPrint"></div>
+    <div class="flexi mt12 no-print" style="margin-top:10px">
+      <button class="btn btn-blue" onclick="window.print()">🖨️ Print / PDF</button>
+      <button class="btn btn-ghost" onclick="copyLaporan()">📋 Salin</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN (Kepala Sekolah & Ketua saja) -->
+<div id="pageAdmin" class="page">
+  <div class="card">
+    <div class="card-title">👥 Manajemen Pengguna</div>
+    <div id="listUsers"><div class="loader"><span class="spin"></span></div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">📜 Log Aktivitas</div>
+    <button class="btn btn-ghost btn-sm" style="width:100%;margin-bottom:12px" onclick="loadLog()">🔄 Muat Log</button>
+    <div id="listLog"></div>
+  </div>
+</div>
+
+<!-- PENGATURAN -->
+<div id="pageSetting" class="page">
+  <div class="card">
+    <div class="card-title">🔗 Koneksi API</div>
+    <div class="fg">
+      <label>URL Apps Script</label>
+      <input type="url" id="cfgApiUrl" placeholder="https://script.google.com/macros/s/...">
+    </div>
+    <button class="btn btn-green" onclick="saveApiUrl()">💾 Simpan URL</button>
+  </div>
+  <div class="card">
+    <div class="card-title">🏫 Data Koperasi & Penandatangan</div>
+    <div class="fg"><label>Nama Koperasi</label><input type="text" id="cfgNamaKop"></div>
+    <div class="fg"><label>Nama Sekolah</label><input type="text" id="cfgNamaSkl"></div>
+    <div class="fg"><label>Alamat Sekolah</label><input type="text" id="cfgAlamat"></div>
+    <div class="fg"><label>Nama Bendahara</label><input type="text" id="cfgBend"></div>
+    <div class="fg"><label>Jabatan Bendahara</label><input type="text" id="cfgJabBend"></div>
+    <div class="fg"><label>Nama Ketua Koperasi</label><input type="text" id="cfgKetua"></div>
+    <div class="fg"><label>Nama Kepala Sekolah</label><input type="text" id="cfgKepsek"></div>
+    <div class="fg"><label>Nama Sekretaris</label><input type="text" id="cfgSekret"></div>
+    <button class="btn btn-green" onclick="saveConfig()">💾 Simpan Konfigurasi</button>
+  </div>
+  <div class="card">
+    <div class="card-title">🔑 Ganti Password Saya</div>
+    <div class="fg"><label>Password Baru</label><input type="password" id="newPwd" placeholder="Min. 6 karakter"></div>
+    <div class="fg"><label>Konfirmasi Password</label><input type="password" id="newPwd2" placeholder="Ulangi password baru"></div>
+    <button class="btn btn-amber" onclick="changePwd()">🔒 Ganti Password</button>
+  </div>
+  <div class="card">
+    <div class="card-title">🗄️ Inisialisasi Spreadsheet</div>
+    <p style="font-size:12px;color:var(--abu);margin-bottom:10px">Jalankan sekali saat pertama kali setup. Akan membuat semua sheet yang dibutuhkan.</p>
+    <button class="btn btn-amber" onclick="doSetup()">🚀 Inisialisasi Spreadsheet</button>
+  </div>
+  <div class="card">
+    <div class="card-title">🚪 Keluar</div>
+    <button class="btn btn-red" onclick="doLogout()">🚪 Logout</button>
+  </div>
+</div>
+
+<!-- ═══════════ BOTTOM NAV ═══════════ -->
+<nav id="bottomNav" class="bottom-nav" style="display:none">
+  <button class="nav-item active" onclick="goPage('Dashboard',this)">
+    <span class="nav-icon">🏠</span><span class="nav-label">Beranda</span>
+  </button>
+  <button class="nav-item" onclick="goPage('Transaksi',this)">
+    <span class="nav-icon">💳</span><span class="nav-label">Transaksi</span>
+  </button>
+  <button class="nav-item" onclick="goPage('UP',this)">
+    <span class="nav-icon">📒</span><span class="nav-label">Utang/Piutang</span>
+  </button>
+  <button class="nav-item" onclick="goPage('Laporan',this)">
+    <span class="nav-icon">📊</span><span class="nav-label">Laporan</span>
+  </button>
+  <button class="nav-item" id="navAdmin" style="display:none" onclick="goPage('Admin',this)">
+    <span class="nav-icon">👥</span><span class="nav-label">Admin</span>
+  </button>
+  <button class="nav-item" onclick="goPage('Setting',this)">
+    <span class="nav-icon">⚙️</span><span class="nav-label">Setelan</span>
+  </button>
+</nav>
+
+<!-- ═══════════ MODAL USER MENU ═══════════ -->
+<div id="modalUserMenu" class="modal-overlay" onclick="closeOut(event,'modalUserMenu')">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <div style="text-align:center;margin-bottom:16px">
+      <div id="mmAvatar" style="width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;margin:0 auto 8px"></div>
+      <div style="font-size:16px;font-weight:700" id="mmNama">—</div>
+      <div id="mmRoleBadge" style="display:inline-block;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:700;margin-top:4px">—</div>
+    </div>
+    <div class="hr"></div>
+    <button class="btn btn-ghost mt8" onclick="closeModal('modalUserMenu');goPage('Setting',document.querySelector('.nav-item:last-child'))">⚙️ Pengaturan</button>
+    <button class="btn btn-red mt8" onclick="doLogout()">🚪 Logout</button>
+  </div>
+</div>
+
+<!-- ═══════════ MODAL EDIT TRANSAKSI ═══════════ -->
+<div id="modalEditTrx" class="modal-overlay" onclick="closeOut(event,'modalEditTrx')">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <div class="modal-title">✏️ Edit Transaksi</div>
+    <input type="hidden" id="etId">
+    <div class="fg"><label>Tanggal</label><input type="date" id="etTgl"></div>
+    <div class="fg"><label>Kategori</label>
+      <select id="etKat">
+        <option>Iuran Anggota</option><option>Tabungan Siswa</option>
+        <option>Penjualan / Usaha</option><option>Dana dari Sekolah</option>
+        <option>Gaji / Honor</option><option>Operasional</option>
+        <option>Pembelian Barang</option><option>Cash Out / Tarik Tunai</option>
+        <option>Lainnya</option>
+      </select>
+    </div>
+    <div class="fg"><label>Nama / Keterangan</label><input type="text" id="etNama"></div>
+    <div class="fg"><label>Nominal (Rp)</label><input type="number" id="etNominal"></div>
+    <div class="fg"><label>Catatan</label><textarea id="etCatatan"></textarea></div>
+    <button class="btn btn-green" onclick="doEditTrx()">💾 Simpan Perubahan</button>
+  </div>
+</div>
+
+<!-- ═══════════ MODAL EDIT UP ═══════════ -->
+<div id="modalEditUP" class="modal-overlay" onclick="closeOut(event,'modalEditUP')">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <div class="modal-title">✏️ Edit Utang/Piutang</div>
+    <input type="hidden" id="euId">
+    <div class="fg"><label>Nama Pihak</label><input type="text" id="euNama"></div>
+    <div class="fg"><label>Nominal (Rp)</label><input type="number" id="euNominal"></div>
+    <div class="fg"><label>Jatuh Tempo</label><input type="date" id="euJT"></div>
+    <div class="fg"><label>Keterangan</label><textarea id="euKet"></textarea></div>
+    <button class="btn btn-green" onclick="doEditUP()">💾 Simpan</button>
+  </div>
+</div>
+
+<!-- ═══════════ MODAL EDIT USER ═══════════ -->
+<div id="modalEditUser" class="modal-overlay" onclick="closeOut(event,'modalEditUser')">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <div class="modal-title">✏️ Edit Pengguna</div>
+    <input type="hidden" id="euUsername">
+    <div class="fg"><label>Nama Lengkap</label><input type="text" id="euNamaU"></div>
+    <div class="fg"><label>Password Baru (kosongkan jika tidak diubah)</label><input type="password" id="euPwd" placeholder="Password baru..."></div>
+    <div class="fg">
+      <label>Status</label>
+      <select id="euAktif">
+        <option value="true">Aktif</option>
+        <option value="false">Nonaktif</option>
+      </select>
+    </div>
+    <button class="btn btn-green" onclick="doEditUser()">💾 Simpan</button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+// ══════════════════════════════════
+// STATE
+// ══════════════════════════════════
+let API   = localStorage.getItem('kop_api')||'';
+let TOKEN = localStorage.getItem('kop_token')||'';
+let USER  = JSON.parse(localStorage.getItem('kop_user')||'null');
+let CFG   = JSON.parse(localStorage.getItem('kop_cfg')||'{}');
+let trxJenis='masuk', upTipe='utang', lapMode='bulan';
+let allTrx=[], allUP=[], upFilt='semua';
+
+// Role labels
+const ROLES = {
+  kepala_sekolah: 'Kepala Sekolah',
+  ketua_koperasi: 'Ketua Koperasi',
+  bendahara:      'Bendahara',
+  sekretaris:     'Sekretaris'
+};
+const ROLE_AVATARS = {
+  kepala_sekolah:'👑', ketua_koperasi:'🏛️', bendahara:'💼', sekretaris:'📝'
+};
+const ROLE_COLORS = {
+  kepala_sekolah:'#fef3c7', ketua_koperasi:'#ede9fe', bendahara:'#f0fdf4', sekretaris:'#ffedd5'
+};
+const ROLE_TEXT = {
+  kepala_sekolah:'#92400e', ketua_koperasi:'#5b21b6', bendahara:'#166534', sekretaris:'#9a3412'
+};
+
+// ══════════════════════════════════
+// INIT
+// ══════════════════════════════════
+window.addEventListener('DOMContentLoaded', ()=>{
+  if(API) document.getElementById('loginApiUrl').value = API;
+  if(API) document.getElementById('cfgApiUrl').value = API;
+
+  // Auto-login jika token masih ada
+  if(TOKEN && USER){
+    showApp();
+  }
+});
+
+// ══════════════════════════════════
+// API
+// ══════════════════════════════════
+async function api(data){
+  if(!API){ showToast('URL API belum diisi!','err'); throw new Error('no api'); }
+  if(TOKEN && !data.token) data.token = TOKEN;
+  const r = await fetch(API,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(data)
+  });
+  const json = await r.json();
+  if(json.code==='UNAUTHORIZED'){
+    doLogout();
+    showToast('Sesi habis. Silakan login ulang.','err');
+    throw new Error('unauthorized');
+  }
+  return json;
+}
+
+// ══════════════════════════════════
+// AUTH
+// ══════════════════════════════════
+async function doLogin(){
+  const un  = document.getElementById('loginUsername').value;
+  const pwd = document.getElementById('loginPassword').value;
+  const url = document.getElementById('loginApiUrl').value.trim();
+  const btn = document.getElementById('loginBtn');
+  const err = document.getElementById('loginErr');
+
+  if(!un||!pwd){ showLoginErr('Pilih username dan isi password'); return; }
+  if(!url){ showLoginErr('Isi URL Apps Script terlebih dahulu'); return; }
+
+  API = url;
+  localStorage.setItem('kop_api', url);
+  document.getElementById('cfgApiUrl').value = url;
+
+  btn.textContent='⏳ Memeriksa...'; btn.disabled=true;
+  err.style.display='none';
+
+  try{
+    const r = await api({ action:'login', username:un, password:pwd });
+    if(r.success){
+      TOKEN = r.token;
+      USER  = r.user;
+      localStorage.setItem('kop_token', TOKEN);
+      localStorage.setItem('kop_user', JSON.stringify(USER));
+      showApp();
+    } else {
+      showLoginErr(r.message||'Login gagal');
+    }
+  } catch(e){
+    showLoginErr('Tidak dapat terhubung ke server. Cek URL Apps Script.');
+  }
+  btn.textContent='🔑 Masuk'; btn.disabled=false;
+}
+
+function showLoginErr(msg){
+  const el = document.getElementById('loginErr');
+  el.textContent = msg; el.style.display='block';
+}
+
+function showApp(){
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('appHeader').style.display='block';
+  document.getElementById('bottomNav').style.display='flex';
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('pageDashboard').classList.add('active');
+
+  // Set today for inputs
+  const today = todayStr();
+  ['tTgl','coTgl','upTgl','upJtTempo'].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.value=today;
+  });
+  const {dari,sampai} = getPeriode21();
+  document.getElementById('fDari').value=dari;
+  document.getElementById('fSampai').value=sampai;
+
+  // Header user chip
+  const role = USER.role;
+  document.getElementById('uAvatar').textContent = ROLE_AVATARS[role]||'👤';
+  document.getElementById('uName').textContent   = USER.nama.split(' ').slice(0,2).join(' ');
+  document.getElementById('uRoleLabel').textContent = ROLES[role]||role;
+  document.getElementById('appHeader').className = `app-header role-${role}`;
+
+  // Modal user menu
+  document.getElementById('mmAvatar').textContent = ROLE_AVATARS[role]||'👤';
+  document.getElementById('mmAvatar').style.background = ROLE_COLORS[role]||'#e2e8f0';
+  document.getElementById('mmNama').textContent = USER.nama;
+  const rb = document.getElementById('mmRoleBadge');
+  rb.textContent = ROLES[role]||role;
+  rb.style.background = ROLE_COLORS[role]||'#e2e8f0';
+  rb.style.color = ROLE_TEXT[role]||'#000';
+
+  // Admin tab hanya untuk kepsek & ketua
+  if(['kepala_sekolah','ketua_koperasi'].includes(role)){
+    document.getElementById('navAdmin').style.display='flex';
+  }
+
+  loadConfig();
+  loadSaldo();
+  loadDashboard();
+  loadTransaksi();
+  loadUP();
+}
+
+function doLogout(){
+  TOKEN=''; USER=null;
+  localStorage.removeItem('kop_token');
+  localStorage.removeItem('kop_user');
+  document.getElementById('loginScreen').style.display='flex';
+  document.getElementById('appHeader').style.display='none';
+  document.getElementById('bottomNav').style.display='none';
+  document.getElementById('loginPassword').value='';
+  document.getElementById('loginErr').style.display='none';
+  closeModal('modalUserMenu');
+}
+
+// ══════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════
+function goPage(name, el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page'+name).classList.add('active');
+  el.classList.add('active');
+  if(name==='Admin') { loadUsers(); loadLog(); }
+}
+
+// ══════════════════════════════════
+// SALDO
+// ══════════════════════════════════
+async function loadSaldo(){
+  try{
+    const r = await api({action:'getSaldo'});
+    if(r.success){
+      const d=r.data;
+      document.getElementById('sSaldo_cash').textContent      = fmt(d.saldo_cash);
+      document.getElementById('sSaldo_rekening').textContent  = fmt(d.saldo_rekening);
+      document.getElementById('sSaldo_total').textContent     = fmt(d.saldo_total);
+      document.getElementById('inSCash').value = d.saldo_cash;
+      document.getElementById('inSRek').value  = d.saldo_rekening;
+    }
+  }catch(e){}
+}
+
+async function doUpdateSaldo(){
+  try{
+    const c=document.getElementById('inSCash').value;
+    const r=document.getElementById('inSRek').value;
+    if(c) await api({action:'updateSaldo',key:'saldo_cash',value:c});
+    if(r) await api({action:'updateSaldo',key:'saldo_rekening',value:r});
+    showToast('Saldo diperbarui ✓','ok'); loadSaldo();
+  }catch(e){ showToast('Gagal update saldo','err'); }
+}
+
+// ══════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════
+async function loadDashboard(){
+  const {dari,sampai}=getPeriode21();
+  try{
+    const r=await api({action:'getLaporan',dari,sampai});
+    if(r.success){
+      const d=r.data;
+      document.getElementById('dMasuk').textContent  = fmt(d.totalMasuk);
+      document.getElementById('dKeluar').textContent = fmt(d.totalKeluar);
+      const sel=d.selisih;
+      const es=document.getElementById('dSelisih');
+      es.textContent=fmt(sel);
+      es.style.color=sel>=0?'var(--Gm)':'var(--R)';
+      document.getElementById('dUtang').textContent   = fmt(d.utangAktif);
+      document.getElementById('dPiutang').textContent = fmt(d.piutangAktif);
+    }
+  }catch(e){}
+  loadPending();
+}
+
+async function loadPending(){
+  try{
+    const r=await api({action:'getTransaksi'});
+    if(r.success){
+      const p=r.data.filter(t=>t.jenis==='masuk'&&t.metode==='cash'&&!t.konfirmasiCash);
+      const card=document.getElementById('cardPending');
+      const list=document.getElementById('listPending');
+      if(!p.length){ card.style.display='none'; return; }
+      // Badge count on nav
+      card.style.display='block';
+      list.innerHTML=p.map(t=>`
+        <div class="trx-item">
+          <div class="trx-dot td-masuk">💵</div>
+          <div class="trx-body">
+            <div class="trx-nama">${t.nama}</div>
+            <div class="trx-sub">${fmtTgl(t.tanggal)} · ${t.kategori}</div>
+            <button class="konfirm-btn" style="margin-top:5px" onclick="doKonfirmasi('${t.id}')">✅ Konfirmasi Cash Diterima</button>
+          </div>
+          <div class="trx-right">
+            <div class="trx-amt amt-masuk">+${fmt(t.nominal)}</div>
+            <span class="badge bg-warning">Pending</span>
+          </div>
+        </div>`).join('');
+    }
+  }catch(e){}
+}
+
+async function quickLaporan(){
+  const {dari,sampai}=getPeriode21();
+  showToast('Membuat laporan...','info');
+  try{
+    const r=await api({action:'getLaporan',dari,sampai});
+    if(r.success){
+      renderLaporan(r.data);
+      document.getElementById('lapOut').style.display='block';
+      // Switch ke halaman laporan
+      goPage('Laporan', document.querySelectorAll('.nav-item')[3]);
+      setTimeout(()=>document.getElementById('lapOut').scrollIntoView({behavior:'smooth'}),200);
+    }
+  }catch(e){ showToast('Gagal membuat laporan','err'); }
+}
+
+// ══════════════════════════════════
+// TRANSAKSI
+// ══════════════════════════════════
+function setJenis(j){
+  trxJenis=j;
+  document.getElementById('pMasuk').className='pill'+(j==='masuk'?' p-masuk':'');
+  document.getElementById('pKeluar').className='pill'+(j==='keluar'?' p-keluar':'');
+}
+
+async function doAddTransaksi(){
+  const nom=document.getElementById('tNominal').value;
+  const nama=document.getElementById('tNama').value;
+  if(!nom||!nama){ showToast('Nominal dan Nama wajib diisi!','err'); return; }
+  try{
+    const r=await api({
+      action:'addTransaksi', jenis:trxJenis,
+      tanggal:document.getElementById('tTgl').value,
+      kategori:document.getElementById('tKat').value,
+      nama, nominal:nom,
+      metode:document.getElementById('tMetode').value,
+      catatan:document.getElementById('tCatatan').value
+    });
+    if(r.success){
+      showToast(r.message+' ✓','ok');
+      document.getElementById('tNominal').value='';
+      document.getElementById('tNama').value='';
+      document.getElementById('tCatatan').value='';
+      loadTransaksi(); loadSaldo(); loadDashboard();
+    } else showToast(r.message,'err');
+  }catch(e){ showToast('Gagal menyimpan transaksi','err'); }
+}
+
+async function doKonfirmasi(id){
+  try{
+    const r=await api({action:'konfirmasiCash',id});
+    if(r.success){ showToast('Cash dikonfirmasi ✓','ok'); loadDashboard(); loadSaldo(); loadTransaksi(); }
+  }catch(e){}
+}
+
+async function doCashOut(){
+  const guru=document.getElementById('coGuru').value;
+  const nom=document.getElementById('coNominal').value;
+  if(!guru||!nom){ showToast('Nama guru dan nominal wajib!','err'); return; }
+  try{
+    const r=await api({
+      action:'cashOut', namaGuru:guru, nominal:nom,
+      tanggal:document.getElementById('coTgl').value,
+      catatan:document.getElementById('coCat').value
+    });
+    if(r.success){
+      showToast('Cash Out berhasil ✓','ok');
+      document.getElementById('coGuru').value='';
+      document.getElementById('coNominal').value='';
+      document.getElementById('coCat').value='';
+      loadTransaksi(); loadSaldo(); loadDashboard();
+    }
+  }catch(e){ showToast('Gagal proses cash out','err'); }
+}
+
+async function loadTransaksi(){
+  const dari=document.getElementById('fDari').value;
+  const sampai=document.getElementById('fSampai').value;
+  const list=document.getElementById('listTrx');
+  list.innerHTML='<div class="loader"><span class="spin"></span> Memuat...</div>';
+  try{
+    const r=await api({action:'getTransaksi',dari,sampai});
+    if(r.success){ allTrx=r.data.reverse(); renderTrxList(allTrx); }
+  }catch(e){ list.innerHTML='<div class="empty"><div class="empty-icon">⚠️</div><p>Gagal memuat</p></div>'; }
+}
+
+function renderTrxList(data){
+  const list=document.getElementById('listTrx');
+  const canDelete=['ketua_koperasi','kepala_sekolah'].includes(USER?.role);
+  if(!data.length){ list.innerHTML='<div class="empty"><div class="empty-icon">📭</div><p>Belum ada transaksi</p></div>'; return; }
+  list.innerHTML=data.map(t=>{
+    const m=t.jenis==='masuk';
+    const konfEl=t.metode==='cash'&&!t.konfirmasiCash
+      ?`<button class="konfirm-btn" onclick="doKonfirmasi('${t.id}')">✅ Konfirmasi Cash</button>`
+      :`<span class="badge ${m?'bg-success':'bg-info'}">${m?'✓ Diterima':'✓ Dibayar'}</span>`;
+    const editBtn=`<button class="btn btn-ghost btn-xs" onclick="openEditTrx('${t.id}')">✏️ Edit</button>`;
+    const delBtn=canDelete?`<button class="btn btn-xs" style="background:var(--Rl);color:var(--R);border:none" onclick="doDeleteTrx('${t.id}')">🗑️</button>`:'';
+    return `<div class="trx-item">
+      <div class="trx-dot ${m?'td-masuk':'td-keluar'}">${m?'⬆️':'⬇️'}</div>
+      <div class="trx-body">
+        <div class="trx-nama">${t.nama}</div>
+        <div class="trx-sub">${fmtTgl(t.tanggal)} · ${t.kategori} · ${t.metode}</div>
+        <div class="trx-by">oleh: ${t.dibuatOleh||'—'}</div>
+        <div class="trx-actions">${konfEl}${editBtn}${delBtn}</div>
+      </div>
+      <div class="trx-right">
+        <div class="trx-amt ${m?'amt-masuk':'amt-keluar'}">${m?'+':'-'}${fmt(t.nominal)}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openEditTrx(id){
+  const t=allTrx.find(x=>x.id===id); if(!t) return;
+  document.getElementById('etId').value=t.id;
+  document.getElementById('etTgl').value=t.tanggal?.slice(0,10)||todayStr();
+  document.getElementById('etKat').value=t.kategori;
+  document.getElementById('etNama').value=t.nama;
+  document.getElementById('etNominal').value=t.nominal;
+  document.getElementById('etCatatan').value=t.catatan||'';
+  showModal('modalEditTrx');
+}
+
+async function doEditTrx(){
+  try{
+    const r=await api({
+      action:'editTransaksi',
+      id:document.getElementById('etId').value,
+      tanggal:document.getElementById('etTgl').value,
+      kategori:document.getElementById('etKat').value,
+      nama:document.getElementById('etNama').value,
+      nominal:document.getElementById('etNominal').value,
+      catatan:document.getElementById('etCatatan').value
+    });
+    if(r.success){ showToast('Transaksi diperbarui ✓','ok'); closeModal('modalEditTrx'); loadTransaksi(); }
+    else showToast(r.message,'err');
+  }catch(e){ showToast('Gagal','err'); }
+}
+
+async function doDeleteTrx(id){
+  if(!confirm('Hapus transaksi ini?')) return;
+  try{
+    const r=await api({action:'deleteTransaksi',id});
+    if(r.success){ showToast('Transaksi dihapus','ok'); loadTransaksi(); loadDashboard(); }
+    else showToast(r.message,'err');
+  }catch(e){}
+}
+
+// ══════════════════════════════════
+// UTANG PIUTANG
+// ══════════════════════════════════
+function setTipeUP(t){
+  upTipe=t;
+  document.getElementById('pUtang').className='pill'+(t==='utang'?' p-utang':'');
+  document.getElementById('pPiutang').className='pill'+(t==='piutang'?' p-piutang':'');
+}
+
+async function doAddUP(){
+  const nama=document.getElementById('upNama').value;
+  const nom=document.getElementById('upNominal').value;
+  if(!nama||!nom){ showToast('Nama dan nominal wajib!','err'); return; }
+  try{
+    const r=await api({
+      action:'addUtangPiutang', tipe:upTipe,
+      tanggal:document.getElementById('upTgl').value,
+      nama, nominal:nom,
+      jatuhTempo:document.getElementById('upJtTempo').value,
+      keterangan:document.getElementById('upKet').value
+    });
+    if(r.success){
+      showToast(r.message+' ✓','ok');
+      document.getElementById('upNama').value='';
+      document.getElementById('upNominal').value='';
+      document.getElementById('upKet').value='';
+      loadUP();
+    }
+  }catch(e){ showToast('Gagal menyimpan','err'); }
+}
+
+async function loadUP(){
+  const list=document.getElementById('listUP');
+  list.innerHTML='<div class="loader"><span class="spin"></span></div>';
+  try{
+    const r=await api({action:'getUtangPiutang'});
+    if(r.success){ allUP=r.data; renderUP(allUP,upFilt); }
+  }catch(e){ list.innerHTML='<div class="empty"><p>Gagal memuat</p></div>'; }
+}
+
+function filterUP(f,el){
+  upFilt=f;
+  document.querySelectorAll('.itab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  renderUP(allUP,f);
+}
+
+function renderUP(data,f){
+  const list=document.getElementById('listUP');
+  let d=data;
+  if(f==='utang')   d=data.filter(x=>x.tipe==='utang'&&!x.statusLunas);
+  if(f==='piutang') d=data.filter(x=>x.tipe==='piutang'&&!x.statusLunas);
+  if(f==='lunas')   d=data.filter(x=>x.statusLunas);
+  if(!d.length){ list.innerHTML='<div class="empty"><div class="empty-icon">📭</div><p>Tidak ada data</p></div>'; return; }
+  list.innerHTML=d.map(u=>{
+    const iu=u.tipe==='utang';
+    const lb=u.statusLunas
+      ?`<span class="badge bg-success">✓ Lunas ${u.tanggalLunas}</span>`
+      :`<button class="konfirm-btn" style="border-color:${iu?'var(--R)':'var(--B)'};color:${iu?'var(--R)':'var(--B)'}" onclick="doLunasi('${u.id}')">Tandai Lunas</button>`;
+    return `<div class="up-item">
+      <div class="up-head">
+        <div>
+          <div class="up-nama">${u.nama}</div>
+          <div class="up-sub">${fmtTgl(u.tanggal)} · JT: ${fmtTgl(u.jatuhTempo)}</div>
+          <div class="up-sub">oleh: ${u.dibuatOleh||'—'}</div>
+        </div>
+        <div style="text-align:right">
+          <div class="up-amt ${u.tipe==='utang'?'amt-keluar':'amt-masuk'}">${fmt(u.nominal)}</div>
+          <span class="badge ${iu?'bg-danger':'bg-info'}">${iu?'UTANG':'PIUTANG'}</span>
+        </div>
+      </div>
+      <div class="up-sub">${u.keterangan||''}</div>
+      <div class="trx-actions" style="margin-top:8px">
+        ${lb}
+        <button class="btn btn-ghost btn-xs" onclick="openEditUP('${u.id}')">✏️ Edit</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openEditUP(id){
+  const u=allUP.find(x=>x.id===id); if(!u) return;
+  document.getElementById('euId').value=u.id;
+  document.getElementById('euNama').value=u.nama;
+  document.getElementById('euNominal').value=u.nominal;
+  document.getElementById('euJT').value=u.jatuhTempo?.slice(0,10)||'';
+  document.getElementById('euKet').value=u.keterangan||'';
+  showModal('modalEditUP');
+}
+
+async function doEditUP(){
+  try{
+    const r=await api({
+      action:'editUtangPiutang',
+      id:document.getElementById('euId').value,
+      nama:document.getElementById('euNama').value,
+      nominal:document.getElementById('euNominal').value,
+      jatuhTempo:document.getElementById('euJT').value,
+      keterangan:document.getElementById('euKet').value
+    });
+    if(r.success){ showToast('Berhasil diperbarui ✓','ok'); closeModal('modalEditUP'); loadUP(); }
+    else showToast(r.message,'err');
+  }catch(e){}
+}
+
+async function doLunasi(id){
+  try{
+    const r=await api({action:'lunasiUtangPiutang',id});
+    if(r.success){ showToast('Ditandai lunas ✓','ok'); loadUP(); }
+  }catch(e){}
+}
+
+// ══════════════════════════════════
+// LAPORAN
+// ══════════════════════════════════
+function setPeriode(m,el){
+  lapMode=m;
+  document.querySelectorAll('.qd').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById('customRange').style.display=m==='custom'?'block':'none';
+}
+
+async function doGenLaporan(){
+  let dari,sampai;
+  if(lapMode==='custom'){
+    dari=document.getElementById('lDari').value;
+    sampai=document.getElementById('lSampai').value;
+    if(!dari||!sampai){ showToast('Isi rentang tanggal!','err'); return; }
+  } else if(lapMode==='minggu'){
+    const p=getPeriodeMinggu(); dari=p.dari; sampai=p.sampai;
+  } else {
+    const p=getPeriode21(); dari=p.dari; sampai=p.sampai;
+  }
+  showToast('Membuat laporan...','info');
+  try{
+    const r=await api({action:'getLaporan',dari,sampai});
+    if(r.success){ renderLaporan(r.data); document.getElementById('lapOut').style.display='block'; }
+  }catch(e){ showToast('Gagal generate laporan','err'); }
+}
+
+function renderLaporan(d){
+  const cfg=d.config||CFG;
+  const namaKop  = cfg.nama_koperasi||'Koperasi Al Bayan Sejahtera';
+  const namaSkl  = cfg.nama_sekolah||"SD Qur'an Al Bayan";
+  const alamat   = cfg.alamat_sekolah||'Subang, Jawa Barat';
+  const bend     = cfg.nama_bendahara||'_______________';
+  const jabBend  = cfg.jabatan_bendahara||'Bendahara Koperasi';
+  const ketua    = cfg.nama_ketua||'_______________';
+  const kepsek   = cfg.nama_kepsek||'_______________';
+  const sekret   = cfg.nama_sekretaris||'';
+
+  const periodeStr = `${fmtTgl(d.periode.dari)} s.d. ${fmtTgl(d.periode.sampai)}`;
+  const tglCetak   = new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+  const genBy      = d.generatedBy;
+  const genAt      = d.generatedAt||tglCetak;
+
+  // Dihasilkan oleh info
+  const genInfo = genBy
+    ? `Dihasilkan oleh: ${genBy.nama} (${ROLES[genBy.role]||genBy.role}) · ${genAt}`
+    : `Dicetak: ${tglCetak}`;
+
+  const masukRows = d.masukDetail.slice(0,25).map(t=>
+    `<div class="lap-trx"><span>${fmtTgl(t.tanggal)} — ${t.nama} (${t.kategori})</span><span>${fmt(t.nominal)}</span></div>`).join('');
+  const keluarRows = d.keluarDetail.slice(0,25).map(t=>
+    `<div class="lap-trx"><span>${fmtTgl(t.tanggal)} — ${t.nama} (${t.kategori})</span><span>${fmt(t.nominal)}</span></div>`).join('');
+
+  document.getElementById('lapPrint').innerHTML = `
+    <div class="lap-head">
+      <h2>${namaKop}</h2>
+      <p>${namaSkl}</p>
+      <div class="lap-kop">${alamat}</div>
+      <div style="margin-top:10px;background:rgba(255,255,255,.15);border-radius:8px;padding:6px 10px;display:inline-block">
+        <div style="font-size:13px;font-weight:700;letter-spacing:.5px">LAPORAN KEUANGAN KOPERASI</div>
+        <div style="font-size:11px;opacity:.85;margin-top:2px">Periode: ${periodeStr}</div>
+      </div>
+    </div>
+    <div class="lap-body">
+      <div class="lap-by">${genInfo}</div>
+      <div class="lap-sec">
+        <div class="lap-sec-t">📊 Ringkasan Keuangan</div>
+        <div class="lap-row"><span>Total Pemasukan</span><span style="color:var(--Gm);font-weight:700">${fmt(d.totalMasuk)}</span></div>
+        <div class="lap-row"><span>Total Pengeluaran</span><span style="color:var(--R);font-weight:700">${fmt(d.totalKeluar)}</span></div>
+        <div class="lap-row ${d.selisih>=0?'surplus':'defisit'} total"><span>${d.selisih>=0?'SURPLUS':'DEFISIT'}</span><span>${fmt(Math.abs(d.selisih))}</span></div>
+      </div>
+      <div class="lap-sec">
+        <div class="lap-sec-t">💰 Posisi Saldo Akhir</div>
+        <div class="lap-row"><span>Saldo Cash / Tunai</span><span>${fmt(d.saldo.saldo_cash)}</span></div>
+        <div class="lap-row"><span>Saldo Rekening Bank</span><span>${fmt(d.saldo.saldo_rekening)}</span></div>
+        <div class="lap-row total"><span>TOTAL SALDO</span><span>${fmt(d.saldo.saldo_total)}</span></div>
+      </div>
+      <div class="lap-sec">
+        <div class="lap-sec-t">📋 Utang & Piutang Aktif</div>
+        <div class="lap-row"><span>Utang (kewajiban)</span><span style="color:var(--R)">${fmt(d.utangAktif)}</span></div>
+        <div class="lap-row"><span>Piutang (hak tagih)</span><span style="color:var(--B)">${fmt(d.piutangAktif)}</span></div>
+        <div class="lap-row"><span>Posisi Bersih (Piutang - Utang)</span><span style="font-weight:600">${fmt(d.piutangAktif-d.utangAktif)}</span></div>
+      </div>
+      ${d.masukDetail.length?`
+      <div class="lap-sec">
+        <div class="lap-sec-t">⬆️ Rincian Pemasukan (${d.masukDetail.length} transaksi)</div>
+        ${masukRows}
+        ${d.masukDetail.length>25?`<div class="lap-trx" style="font-style:italic;justify-content:center">...dan ${d.masukDetail.length-25} transaksi lainnya</div>`:''}
+      </div>`:''}
+      ${d.keluarDetail.length?`
+      <div class="lap-sec">
+        <div class="lap-sec-t">⬇️ Rincian Pengeluaran (${d.keluarDetail.length} transaksi)</div>
+        ${keluarRows}
+        ${d.keluarDetail.length>25?`<div class="lap-trx" style="font-style:italic;justify-content:center">...dan ${d.keluarDetail.length-25} transaksi lainnya</div>`:''}
+      </div>`:''}
+      <div style="text-align:right;font-size:10px;color:var(--abu);margin-bottom:14px">
+        Subang, ${tglCetak}
+      </div>
+      <div class="ttd-grid">
+        <div class="ttd-box">
+          <div class="ttd-role">${jabBend}</div>
+          <div class="ttd-line"></div>
+          <div class="ttd-nama">${bend}</div>
+        </div>
+        <div class="ttd-box">
+          <div class="ttd-role">Ketua Koperasi</div>
+          <div class="ttd-line"></div>
+          <div class="ttd-nama">${ketua}</div>
+        </div>
+        <div class="ttd-box">
+          <div class="ttd-role">Kepala Sekolah</div>
+          <div class="ttd-line"></div>
+          <div class="ttd-nama"><strong>${kepsek}</strong></div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function copyLaporan(){
+  navigator.clipboard.writeText(document.getElementById('lapPrint').innerText)
+    .then(()=>showToast('Teks laporan disalin ✓','ok'));
+}
+
+// ══════════════════════════════════
+// CONFIG
+// ══════════════════════════════════
+async function loadConfig(){
+  try{
+    const r=await api({action:'getConfig'});
+    if(r.success){
+      CFG=r.data;
+      localStorage.setItem('kop_cfg',JSON.stringify(CFG));
+      fillCfgFields();
+    }
+  }catch(e){}
+}
+
+function fillCfgFields(){
+  const m={
+    cfgNamaKop:CFG.nama_koperasi||'',
+    cfgNamaSkl:CFG.nama_sekolah||'',
+    cfgAlamat:CFG.alamat_sekolah||'',
+    cfgBend:CFG.nama_bendahara||'',
+    cfgJabBend:CFG.jabatan_bendahara||'',
+    cfgKetua:CFG.nama_ketua||'',
+    cfgKepsek:CFG.nama_kepsek||'',
+    cfgSekret:CFG.nama_sekretaris||''
+  };
+  for(const [id,v] of Object.entries(m)){
+    const el=document.getElementById(id); if(el) el.value=v;
+  }
+  if(CFG.nama_koperasi&&CFG.nama_sekolah)
+    document.getElementById('hdrSub').textContent=CFG.nama_sekolah;
+}
+
+function saveApiUrl(){
+  const url=document.getElementById('cfgApiUrl').value.trim();
+  if(!url){ showToast('URL tidak boleh kosong!','err'); return; }
+  API=url; localStorage.setItem('kop_api',url);
+  showToast('URL disimpan ✓','ok');
+}
+
+async function saveConfig(){
+  try{
+    const r=await api({action:'updateConfig',updates:{
+      nama_koperasi:document.getElementById('cfgNamaKop').value,
+      nama_sekolah:document.getElementById('cfgNamaSkl').value,
+      alamat_sekolah:document.getElementById('cfgAlamat').value,
+      nama_bendahara:document.getElementById('cfgBend').value,
+      jabatan_bendahara:document.getElementById('cfgJabBend').value,
+      nama_ketua:document.getElementById('cfgKetua').value,
+      nama_kepsek:document.getElementById('cfgKepsek').value,
+      nama_sekretaris:document.getElementById('cfgSekret').value
+    }});
+    if(r.success){ showToast('Konfigurasi disimpan ✓','ok'); loadConfig(); }
+    else showToast(r.message,'err');
+  }catch(e){ showToast('Gagal menyimpan','err'); }
+}
+
+async function changePwd(){
+  const p1=document.getElementById('newPwd').value;
+  const p2=document.getElementById('newPwd2').value;
+  if(!p1||p1.length<6){ showToast('Password min. 6 karakter!','err'); return; }
+  if(p1!==p2){ showToast('Konfirmasi password tidak cocok!','err'); return; }
+  try{
+    const r=await api({action:'updateUser',username:USER.username,password:p1});
+    if(r.success){
+      showToast('Password berhasil diubah ✓','ok');
+      document.getElementById('newPwd').value='';
+      document.getElementById('newPwd2').value='';
+    } else showToast(r.message,'err');
+  }catch(e){ showToast('Gagal ganti password','err'); }
+}
+
+async function doSetup(){
+  if(!confirm('Inisialisasi akan membuat sheet baru. Lanjutkan?')) return;
+  try{
+    const r=await api({action:'setup'});
+    showToast(r.message||'Setup selesai','ok');
+  }catch(e){ showToast('Gagal setup','err'); }
+}
+
+// ══════════════════════════════════
+// ADMIN
+// ══════════════════════════════════
+async function loadUsers(){
+  try{
+    const r=await api({action:'getUsers'});
+    if(r.success){
+      const list=document.getElementById('listUsers');
+      const colors={kepala_sekolah:'#fbbf24',ketua_koperasi:'#818cf8',bendahara:'#34d399',sekretaris:'#fb923c'};
+      list.innerHTML=r.data.map(u=>`
+        <div class="user-card">
+          <div class="uc-avatar" style="background:${colors[u.role]||'#e2e8f0'}">${ROLE_AVATARS[u.role]||'👤'}</div>
+          <div class="uc-info">
+            <div class="uc-nama">${u.nama}</div>
+            <div class="uc-role"><span class="badge rt-${u.role}">${ROLES[u.role]||u.role}</span> · @${u.username}</div>
+            <div class="uc-login">Login terakhir: ${u.lastLogin||'Belum pernah'}</div>
+          </div>
+          <button class="btn btn-ghost btn-xs" onclick="openEditUser('${u.username}','${u.nama}',${u.aktif})">✏️</button>
+        </div>`).join('');
+    }
+  }catch(e){}
+}
+
+function openEditUser(username,nama,aktif){
+  document.getElementById('euUsername').value=username;
+  document.getElementById('euNamaU').value=nama;
+  document.getElementById('euAktif').value=String(aktif);
+  document.getElementById('euPwd').value='';
+  showModal('modalEditUser');
+}
+
+async function doEditUser(){
+  const un=document.getElementById('euUsername').value;
+  const nama=document.getElementById('euNamaU').value;
+  const pwd=document.getElementById('euPwd').value;
+  const aktif=document.getElementById('euAktif').value==='true';
+  const payload={action:'updateUser',username:un,nama,aktif};
+  if(pwd) payload.password=pwd;
+  try{
+    const r=await api(payload);
+    if(r.success){ showToast('User diperbarui ✓','ok'); closeModal('modalEditUser'); loadUsers(); }
+    else showToast(r.message,'err');
+  }catch(e){}
+}
+
+async function loadLog(){
+  try{
+    const r=await api({action:'getLog'});
+    if(r.success){
+      const list=document.getElementById('listLog');
+      if(!r.data.length){ list.innerHTML='<div class="empty"><p>Belum ada aktivitas</p></div>'; return; }
+      list.innerHTML=r.data.map(l=>`
+        <div class="log-item">
+          <div class="log-time">${l[0]}</div>
+          <div><strong>${l[1]}</strong> (${ROLES[l[2]]||l[2]}) · <span class="log-action">${l[3]}</span></div>
+          <div style="color:#374151">${l[4]}</div>
+        </div>`).join('');
+    }
+  }catch(e){}
+}
+
+// ══════════════════════════════════
+// MODAL
+// ══════════════════════════════════
+function showModal(id){ document.getElementById(id).classList.add('show'); }
+function closeModal(id){ document.getElementById(id).classList.remove('show'); }
+function closeOut(e,id){ if(e.target.id===id) closeModal(id); }
+
+// ══════════════════════════════════
+// TOAST
+// ══════════════════════════════════
+let _tt;
+function showToast(msg,type=''){
+  const el=document.getElementById('toast');
+  el.textContent=msg;
+  el.className='toast'+(type?' '+type:'');
+  el.classList.add('show');
+  clearTimeout(_tt);
+  _tt=setTimeout(()=>el.classList.remove('show'),3000);
+}
+
+// ══════════════════════════════════
+// UTILS
+// ══════════════════════════════════
+function fmt(n){
+  const v=Number(n);
+  return isNaN(v)?'Rp 0':'Rp '+v.toLocaleString('id-ID');
+}
+function fmtTgl(s){
+  if(!s) return '—';
+  try{ return new Date(s).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}); }
+  catch{ return s; }
+}
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+
+function getPeriode21(){
+  const now=new Date();
+  const d=now.getDate(), m=now.getMonth(), y=now.getFullYear();
+  let dari,sampai;
+  if(d>=21){
+    dari=`${y}-${String(m+1).padStart(2,'0')}-21`;
+    const nxt=new Date(y,m+1,20);
+    sampai=nxt.toISOString().slice(0,10);
+  } else {
+    const prv=new Date(y,m-1,21);
+    dari=prv.toISOString().slice(0,10);
+    const end=new Date(y,m,20);
+    sampai=end.toISOString().slice(0,10);
+  }
+  return {dari,sampai};
+}
+
+function getPeriodeMinggu(){
+  const now=new Date();
+  const dari=new Date(now); dari.setDate(now.getDate()-now.getDay());
+  const sampai=new Date(dari); sampai.setDate(dari.getDate()+6);
+  return {dari:dari.toISOString().slice(0,10),sampai:sampai.toISOString().slice(0,10)};
+}
+</script>
+</body>
+</html>
